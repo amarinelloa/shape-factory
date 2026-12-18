@@ -1,0 +1,55 @@
+
+class Vector3:
+    def __init__(self, x, y, z):
+        self.x = x
+        self.y = y
+        self.z = z
+
+    def __repr__(self):
+        return f"Vector3({self.x}, {self.y}, {self.z})"
+
+    def length(self):
+        return (self.x**2 + self.y**2 + self.z**2)**0.5
+
+    def __add__(self, other):
+        return Vector3(self.x + other.x, self.y + other.y, self.z + other.z)
+
+    def __sub__(self, other):
+        return Vector3(self.x - other.x, self.y - other.y, self.z - other.z)
+
+    def dot(self, other):
+        return (self.x * other.x + self.y * other.y + self.z * other.z)
+
+    def cross(self, other):
+        return Vector3(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x
+        )
+
+
+class Triangle:
+    def __init__(self, a, b, c):
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def __repr__(self):
+        return f"Triangle({self.a}, {self.b}, {self.c})"
+
+    def _edge_cross(self):
+        ab = self.b - self.a
+        ac = self.c - self.a
+        return ab.cross(ac)
+
+    def area(self):
+        return self._edge_cross().length() / 2
+
+    def normal(self):
+        n = self._edge_cross()
+        length = n.length()
+        if length != 0:
+            return Vector3(n.x/length, n.y/length, n.z/length)
+        else:
+            return Vector3(0, 0, 0)
+
