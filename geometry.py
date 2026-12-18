@@ -52,4 +52,3 @@ class Triangle:
             return Vector3(n.x/length, n.y/length, n.z/length)
         else:
             return Vector3(0, 0, 0)
-
