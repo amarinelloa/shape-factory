@@ -13,6 +13,22 @@ class Shape:
 
         return area
 
+    def save(self, path):
+        all_triangles = self.triangles()
+        with open(path, "w") as f:
+            f.write("solid shape\n")
+            for triangle in all_triangles:
+                triangle_normal = triangle.normal()
+                f.write(f"facet normal {triangle_normal.x} {triangle_normal.y} {triangle_normal.z}\n")
+                f.write(" outer loop\n")
+                f.write(f"  vertex {triangle.a.x} {triangle.a.y} {triangle.a.z}\n")
+                f.write(f"  vertex {triangle.b.x} {triangle.b.y} {triangle.b.z}\n")
+                f.write(f"  vertex {triangle.c.x} {triangle.c.y} {triangle.c.z}\n")
+                f.write(" endloop\n")
+                f.write("endfacet\n")
+            f.write("endsolid shape\n")
+ 
+
 
 class Box(Shape):
     def __init__(self, width, depth, height):
@@ -31,12 +47,12 @@ class Box(Shape):
         p7 = Vector3(0, self.depth, self.height)
         p8 = Vector3(self.width, self.depth, self.height)
 
-        low_square = [Triangle(p1 , p2, p3), Triangle(p2, p3, p4)]
-        top_square = [Triangle(p5 , p6, p7), Triangle(p6, p7, p8)]
-        left_square = [Triangle(p1, p3, p5), Triangle(p3, p5, p7)]
-        right_square = [Triangle(p2, p4, p6), Triangle(p4, p6, p8)]
-        back_square = [Triangle(p3, p4, p7), Triangle(p4, p7, p8)]
-        front_square = [Triangle(p1, p2, p5), Triangle(p2, p5, p6)]
+        low_square = [Triangle(p1 , p3, p2), Triangle(p2, p3, p4)]
+        top_square = [Triangle(p5 , p6, p7), Triangle(p6, p8, p7)]
+        left_square = [Triangle(p3, p1, p5), Triangle(p3, p5, p7)]
+        right_square = [Triangle(p2, p4, p6), Triangle(p6, p4, p8)]
+        back_square = [Triangle(p4, p3, p7), Triangle(p4, p7, p8)]
+        front_square = [Triangle(p1, p2, p5), Triangle(p5, p2, p6)]
 
         all_triangles = (
             low_square + top_square +
@@ -45,4 +61,3 @@ class Box(Shape):
         )
 
         return all_triangles
-    
