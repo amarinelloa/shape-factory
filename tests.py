@@ -22,4 +22,5 @@ assert count == 12
 c = Cylinder(radius=2, height=5, segments=8)
 assert c.name == "cylinder"
 
-assert len(c.triangles()) == 0
+c.triangles()
+assert len(c.triangles()) == 16

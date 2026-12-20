@@ -88,5 +88,10 @@ class Cylinder(Shape):
             y = self.radius * math.sin(angle)  # how far up
             bottom.append(Vector3(x, y, 0))
             top.append(Vector3(x, y, self.height))
-        return []
+        all_triangles = []
+        for i in range(self.segments):
+            nxt = (i + 1) % self.segments
+            all_triangles.append(Triangle(bottom[i], bottom[nxt], top[i]))
+            all_triangles.append(Triangle(top[nxt], top[i], bottom[nxt]))
 
+        return all_triangles
