@@ -1,12 +1,14 @@
 from geometry import Vector3, Triangle
+from abc import ABC, abstractmethod
 
 
-class Shape:
+class Shape(ABC):
     def __init__(self, name):
         self.name = name
 
+    @abstractmethod
     def triangles(self):
-        raise NotImplementedError("child must do this")
+        pass
 
     def surface_area(self):
         all_triangles = self.triangles()
@@ -35,7 +37,7 @@ class Shape:
 
 class Box(Shape):
     def __init__(self, width, depth, height):
-        super().__init__(name= "box")
+        super().__init__(name = "box")
         self.width = width
         self.depth = depth
         self.height = height
