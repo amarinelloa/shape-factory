@@ -1,4 +1,4 @@
-from shapes import Box
+from shapes import Box, Cylinder
 import math
 
 box = Box(2, 3, 4)
@@ -18,3 +18,8 @@ for line in lines:
         count += 1
 
 assert count == 12
+
+c = Cylinder(radius=2, height=5, segments=8)
+assert c.name == "cylinder"
+
+assert len(c.triangles()) == 0
