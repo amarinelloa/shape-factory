@@ -38,7 +38,7 @@ class Shape(ABC):
 
 class Box(Shape):
     def __init__(self, width, depth, height):
-        super().__init__(name ="box")
+        super().__init__(name="box")
         self.width = width
         self.depth = depth
         self.height = height
@@ -71,7 +71,7 @@ class Box(Shape):
 
 class Cylinder(Shape):
     def __init__(self, radius, height, segments):
-        super().__init__(name ="cylinder")
+        super().__init__(name="cylinder")
         self.radius = radius
         self.height = height
         self.segments = segments
@@ -88,7 +88,5 @@ class Cylinder(Shape):
             y = self.radius * math.sin(angle)  # how far up
             bottom.append(Vector3(x, y, 0))
             top.append(Vector3(x, y, self.height))
-        print(len(bottom))
-        print(len(top))
         return []
 
