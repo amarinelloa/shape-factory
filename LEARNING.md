@@ -13,3 +13,10 @@
 - **Stopped at:** PR #4 merged, clean main.
 - **Hard:** finding which triangle was wrong on each face (no "always the second" rule: ask "where is outside?"). Writing a commit caption that matches the diff, with no false lines.
 - **Next:** Day 3: `super()`, abstract base class, and a Cylinder.
+
+## Day 3 – 20 Dec 2026
+- **Learned:** `super().__init__(...)`: the child gives values to the parent; one object, one `self`. Values fill the seats by order, or by name (`name="box"`). ABC + `@abstractmethod`: a child that forgets `triangles()` crashes when it is made, not later. ABC checks the method exists; tests check it is right. Circle corners: `x = r*cos(angle)`, `y = r*sin(angle)`, radians, `step = 2*pi/segments`, `angle = step*i`, and `%` to close the circle: `nxt = (i + 1) % segments`.
+- **Built:** every shape has a name in `solid`/`endsolid`. `Shape` is an ABC. `Cylinder(radius, height, segments)` with side walls and two lids (pizza slices around a center point), all normals out in Blender. Tests check the names and 32 triangles for 8 segments.
+- **Stopped at:** PR #6 merged, clean main.
+- **Hard:** `angle = step * i` (I divided by `i` twice first), the next-corner wrap-around, and lid order (top and bottom need opposite orders). Captions and PR text with no false lines. Answering every part of a question before I send.
+- **Next:** Day 4: `@dataclass` (free `__eq__` for Vector3) and a new child: Sphere.
