@@ -9,8 +9,8 @@ assert math.isclose( box.surface_area(), 52)
 
 with open("box.stl", "r") as f:
     lines = f.readlines()
-assert lines[0].strip() == "solid shape"
-assert lines[-1].strip() == "endsolid shape"
+assert lines[0].strip() == "solid box"
+assert lines[-1].strip() == "endsolid box"
 
 count = 0
 for line in lines:

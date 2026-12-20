@@ -2,6 +2,9 @@ from geometry import Vector3, Triangle
 
 
 class Shape:
+    def __init__(self, name):
+        self.name = name
+
     def triangles(self):
         raise NotImplementedError("child must do this")
 
@@ -16,7 +19,7 @@ class Shape:
     def save(self, path):
         all_triangles = self.triangles()
         with open(path, "w") as f:
-            f.write("solid shape\n")
+            f.write(f"solid {self.name}\n")
             for triangle in all_triangles:
                 triangle_normal = triangle.normal()
                 f.write(f"facet normal {triangle_normal.x} {triangle_normal.y} {triangle_normal.z}\n")
@@ -26,12 +29,13 @@ class Shape:
                 f.write(f"  vertex {triangle.c.x} {triangle.c.y} {triangle.c.z}\n")
                 f.write(" endloop\n")
                 f.write("endfacet\n")
-            f.write("endsolid shape\n")
+            f.write(f"endsolid {self.name}\n")
  
 
 
 class Box(Shape):
     def __init__(self, width, depth, height):
+        super().__init__(name= "box")
         self.width = width
         self.depth = depth
         self.height = height
