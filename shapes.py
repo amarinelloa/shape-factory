@@ -89,9 +89,14 @@ class Cylinder(Shape):
             bottom.append(Vector3(x, y, 0))
             top.append(Vector3(x, y, self.height))
         all_triangles = []
+        center_bottom = Vector3(0, 0, 0)
+        center_top = Vector3(0, 0, self.height)
+
         for i in range(self.segments):
             nxt = (i + 1) % self.segments
             all_triangles.append(Triangle(bottom[i], bottom[nxt], top[i]))
             all_triangles.append(Triangle(top[nxt], top[i], bottom[nxt]))
+            all_triangles.append(Triangle(bottom[i], center_bottom, bottom[nxt]))
+            all_triangles.append(Triangle(center_top, top[i], top[nxt]))
 
         return all_triangles
