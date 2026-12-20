@@ -1,9 +1,15 @@
 from geometry import Vector3, Triangle
+from abc import ABC, abstractmethod
+import math
 
 
-class Shape:
+class Shape(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
     def triangles(self):
-        raise NotImplementedError("child must do this")
+        pass
 
     def surface_area(self):
         all_triangles = self.triangles()
@@ -16,7 +22,7 @@ class Shape:
     def save(self, path):
         all_triangles = self.triangles()
         with open(path, "w") as f:
-            f.write("solid shape\n")
+            f.write(f"solid {self.name}\n")
             for triangle in all_triangles:
                 triangle_normal = triangle.normal()
                 f.write(f"facet normal {triangle_normal.x} {triangle_normal.y} {triangle_normal.z}\n")
@@ -26,12 +32,13 @@ class Shape:
                 f.write(f"  vertex {triangle.c.x} {triangle.c.y} {triangle.c.z}\n")
                 f.write(" endloop\n")
                 f.write("endfacet\n")
-            f.write("endsolid shape\n")
+            f.write(f"endsolid {self.name}\n")
  
 
 
 class Box(Shape):
     def __init__(self, width, depth, height):
+        super().__init__(name="box")
         self.width = width
         self.depth = depth
         self.height = height
@@ -59,5 +66,37 @@ class Box(Shape):
             front_square + back_square +
             left_square + right_square
         )
+
+        return all_triangles
+
+class Cylinder(Shape):
+    def __init__(self, radius, height, segments):
+        super().__init__(name="cylinder")
+        self.radius = radius
+        self.height = height
+        self.segments = segments
+
+    def triangles(self):
+        bottom = []
+        top = []
+        full_circle = 2 * math.pi
+        step = full_circle / self.segments
+
+        for i in range(self.segments):
+            angle = step * i     
+            x = self.radius * math.cos(angle)  # how far right
+            y = self.radius * math.sin(angle)  # how far up
+            bottom.append(Vector3(x, y, 0))
+            top.append(Vector3(x, y, self.height))
+        all_triangles = []
+        center_bottom = Vector3(0, 0, 0)
+        center_top = Vector3(0, 0, self.height)
+
+        for i in range(self.segments):
+            nxt = (i + 1) % self.segments
+            all_triangles.append(Triangle(bottom[i], bottom[nxt], top[i]))
+            all_triangles.append(Triangle(top[nxt], top[i], bottom[nxt]))
+            all_triangles.append(Triangle(bottom[i], center_bottom, bottom[nxt]))
+            all_triangles.append(Triangle(center_top, top[i], top[nxt]))
 
         return all_triangles
