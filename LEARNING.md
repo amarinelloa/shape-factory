@@ -20,3 +20,11 @@
 - **Stopped at:** PR #6 merged, clean main.
 - **Hard:** `angle = step * i` (I divided by `i` twice first), the next-corner wrap-around, and lid order (top and bottom need opposite orders). Captions and PR text with no false lines. Answering every part of a question before I send.
 - **Next:** Day 4: `@dataclass` (free `__eq__` for Vector3) and a new child: Sphere.
+
+Day 4 – 21 Dec 2026
+
+* Learned: `==` on my own objects only checks "same object" unless I write `__eq__`. `@dataclass` writes `__init__`, `__repr__` and `__eq__` from the field list (`x: float` lines at the top of the class, not inside `__init__`). With no fields, everything is "equal". The free `__eq__` uses `==` on floats, so computed points need `math.isclose`. ABC only checks that the method name exists, when the object is made.
+* Built: `Vector3` is a dataclass. `Sphere(radius, rings, segments)`: stack of rings (`z = r*cos`, `ring_r = r*sin`, `step_down = pi/rings`), a list of lists of points, walls between neighbour rings with `%`, caps at both poles, `sphere_points[-1]` for the last ring. All faces grey in Blender. Tests: equal + different vectors, 680 triangles.
+* Stopped at: PR #8 merged, clean main.
+* Hard: cos vs sin for height and slice size; the stick is Z, slices lie flat; fence posts (stops vs gaps, range from 0 on a list); [ring][point] order; return inside a loop; slowing down on commits (amend, diff before commit).
+* Next: Day 5: pytest, real tests with names.
