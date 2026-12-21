@@ -100,3 +100,54 @@ class Cylinder(Shape):
             all_triangles.append(Triangle(center_top, top[i], top[nxt]))
 
         return all_triangles
+
+class Sphere(Shape):
+    def __init__(self, radius, rings, segments):
+        super().__init__(name="sphere")
+        self.radius = radius
+        self.rings = rings
+        self.segments = segments
+
+
+    def _ring_points(self):
+        step_down =  math.pi/self.rings
+        step_around = 2*math.pi / self.segments
+        sphere_points = []
+
+        for j in range(1, self.rings):
+            z = math.cos(step_down * j)  * self.radius
+            ring_r = math.sin(step_down * j ) * self.radius
+            circle = []
+
+            for i in range(self.segments):
+                angle = step_around * i
+                x = ring_r * math.cos(angle)
+                y = ring_r* math.sin(angle)
+                circle.append(Vector3(x, y, z))
+            sphere_points.append(circle)
+        return sphere_points
+
+    def triangles(self):
+        sphere_points = self._ring_points()
+        all_triangles = []
+        top_point = Vector3(0, 0, self.radius)
+        bottom_point = Vector3(0, 0, -self.radius)
+
+        for j in range(len(sphere_points) - 1):
+            nxt_ring = (j + 1)
+            upper = sphere_points[j] 
+            lower = sphere_points[nxt_ring] 
+
+            for i in range(self.segments):
+                nxt_segments = (i + 1) % self.segments
+                all_triangles.append(Triangle(upper[nxt_segments],upper[i], lower[i]))
+                all_triangles.append(Triangle(lower[i], lower[nxt_segments], upper[nxt_segments]))
+
+        upper = sphere_points[0]
+        lower = sphere_points[-1]
+        for i in range(self.segments):
+            nxt_segments = (i + 1) % self.segments
+            all_triangles.append(Triangle(upper[i], upper[nxt_segments], top_point))
+            all_triangles.append(Triangle(lower[nxt_segments], lower[i], bottom_point))
+
+        return all_triangles

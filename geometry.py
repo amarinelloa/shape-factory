@@ -1,12 +1,10 @@
+from dataclasses import dataclass
 
+@dataclass
 class Vector3:
-    def __init__(self, x, y, z):
-        self.x = x
-        self.y = y
-        self.z = z
-
-    def __repr__(self):
-        return f"Vector3({self.x}, {self.y}, {self.z})"
+    x: float
+    y: float
+    z: float
 
     def length(self):
         return (self.x**2 + self.y**2 + self.z**2)**0.5
