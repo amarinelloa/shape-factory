@@ -30,3 +30,4 @@ assert (Vector3(1, 2, 3) == Vector3(1, 2, 3)) == True
 s = Sphere(radius=1, rings=18, segments=20)
 assert s.name == "sphere"
 assert len(s.triangles()) == 680
+
