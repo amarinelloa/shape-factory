@@ -100,3 +100,34 @@ class Cylinder(Shape):
             all_triangles.append(Triangle(center_top, top[i], top[nxt]))
 
         return all_triangles
+
+class Sphere(Shape):
+    def __init__(self, radius, rings, segments):
+            super().__init__(name="sphere")
+            self.radius = radius
+            self.rings = rings
+            self.segments = segments
+
+
+    def _ring_points(self):
+        p =  math.pi/self.rings
+        step = 2*math.pi / self.segments
+        z = []
+        ring_r = []
+        sphere_points = []
+
+        for j in range(1, self.rings):
+            z = math.cos(p * j)  * self.radius
+            ring_r = math.sin(p * j ) * self.radius
+            circle = []
+
+            for i in range(self.segments):
+                angle = step * i
+                x = ring_r * math.cos(angle)
+                y = ring_r* math.sin(angle)
+                circle.append(Vector3(x, y, z))
+            sphere_points.append(circle)
+        return sphere_points
+
+    def triangles(self):
+        return []
