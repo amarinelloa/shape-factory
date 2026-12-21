@@ -1,4 +1,5 @@
 from shapes import Box, Cylinder
+from geometry import Vector3
 import math
 
 box = Box(2, 3, 4)
@@ -22,3 +23,6 @@ assert count == 12
 c = Cylinder(radius=2, height=5, segments=8)
 assert c.name == "cylinder"
 assert len(c.triangles()) == 32
+
+assert (Vector3(1, 2, 3) == Vector3(9, 9, 9)) == False
+assert (Vector3(1, 2, 3) == Vector3(1, 2, 3)) == True
