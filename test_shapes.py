@@ -18,6 +18,18 @@ def test_box_save_writes_name(tmp_path):
     assert lines[0].strip() == "solid box"
     assert lines[-1].strip() == "endsolid box"
 
+def test_count_facet(tmp_path):
+    count = 0
+    box = Box(2, 3, 4)
+    box.save(tmp_path / "test_box.stl")
+    with open(tmp_path / "test_box.stl", "r") as f:
+        lines = f.readlines()
+    for line in lines:
+        if line.strip().startswith("facet"):
+            count += 1
+
+    assert count == 12
+
 def test_cylinder_triangles():
     cylinder = Cylinder(2, 5, 8)
     assert len(cylinder.triangles()) == 32
