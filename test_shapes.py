@@ -18,7 +18,6 @@ def test_box_save_writes_name(tmp_path):
     assert lines[0].strip() == "solid box"
     assert lines[-1].strip() == "endsolid box"
 
-
 def test_cylinder_triangles():
     cylinder = Cylinder(2, 5, 8)
     assert len(cylinder.triangles()) == 32
@@ -35,3 +34,18 @@ def test_cylinder_save_writes_name(tmp_path):
     assert lines[0].strip() == "solid cylinder"
     assert lines[-1].strip() == "endsolid cylinder"
 
+def test_sphere_triangles():
+    sphere = Sphere(1, 18, 20)
+    assert len(sphere.triangles()) == 680
+
+def test_sphere_surface_area():
+    sphere = Sphere(1, 18, 100)
+    assert math.isclose(sphere.surface_area(), 4 * math.pi, rel_tol=0.01)
+
+def test_sphere_save_writes_name(tmp_path):
+    sphere = Sphere(1, 18, 20)
+    sphere.save(tmp_path / "test_sphere.stl")
+    with open(tmp_path / "test_sphere.stl", "r") as f:
+        lines = f.readlines()
+    assert lines[0].strip() == "solid sphere"
+    assert lines[-1].strip() == "endsolid sphere"
