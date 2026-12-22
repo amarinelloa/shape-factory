@@ -28,3 +28,10 @@ Day 4 – 21 Dec 2026
 * Stopped at: PR #8 merged, clean main.
 * Hard: cos vs sin for height and slice size; the stick is Z, slices lie flat; fence posts (stops vs gaps, range from 0 on a list); [ring][point] order; return inside a loop; slowing down on commits (amend, diff before commit).
 * Next: Day 5: pytest, real tests with names.
+
+## Day 5 – 22 Dec 2026
+- **Learned:** pytest runs functions that start with `test_`, continues after a failure and shows the real values. A test needs `assert`, not `return`. Counting uses `==`, measuring uses `math.isclose` with `rel_tol`. The expected number comes from my own math, not from the output. `tmp_path` is an empty folder that pytest gives to a test.
+- **Built:** `test_shapes.py` (10 tests for Box, Cylinder, Sphere) and `test_geometry.py` (2 tests for Vector3). Removed the old `tests.py`.
+- **Stopped at:** PR #10 merged, clean main, 12 tests pass.
+- **Hard:** a test without `assert` passes but checks nothing. `tmp_path` inside quotes is only text. Short captions with the right file names.
+- **Next:** Day 6: GitHub Actions, the tests run on every push.
