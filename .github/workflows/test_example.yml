@@ -1,0 +1,8 @@
+name: Talk
+on: push
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello Alex"
+      - run: echo "Bye Alex"
