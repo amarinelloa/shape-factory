@@ -41,3 +41,10 @@
 - **Stopped at:** PR #12 merged, clean main, 12 tests pass on GitHub.
 - **Hard:** YAML was new: the spaces, and which step the settings belong to. Exact file names in captions (`tests.yml`, not `test.yml`).
 - **Next:** Day 7: README and Release v1.0.
+
+## Day 7 – 23 Dec 2026
+- **Learned:** a README answers: what is it, how to use it, how to test it, what is missing. Few segments make a square, not a circle: more segments bring the area closer to the math. A tag is a sticker on one commit. A silent wrong number is worse than a crash.
+- **Built:** README.md, tag v1.0 and the GitHub Release v1.0. Issue #15: shapes must refuse impossible values.
+- **Stopped at:** PR #14 merged, Week 2 finished.
+- **Hard:** AI text sounded right but forgot that the tests need pytest. I am the checker.
+- **Next:** Week 3: Photo Organizer. Later: fix issue #15 with `raise ValueError`.
