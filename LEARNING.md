@@ -34,3 +34,10 @@
 - **Stopped at:** PR #10 merged, clean main, 12 tests pass.
 - **Hard:** a test without `assert` passes but checks nothing. `tmp_path` inside quotes is only text. Short captions with the right file names.
 - **Next:** Day 6: GitHub Actions, the tests run on every push.
+
+## Day 6 – 23 Dec 2026
+- **Learned:** GitHub Actions runs my recipe (a workflow in `.github/workflows/`) on a new, empty computer on every push. `uses` takes a ready-made step, `run` types a command, `with` gives settings. Exit code 0 is green, any other number is red. A merge is also a push to `main`.
+- **Built:** `tests.yml`: gets the code, installs Python 3.15 and pytest, runs the 12 tests. A ruleset on GitHub blocks a merge into `main` if `validate` is not green.
+- **Stopped at:** PR #12 merged, clean main, 12 tests pass on GitHub.
+- **Hard:** YAML was new: the spaces, and which step the settings belong to. Exact file names in captions (`tests.yml`, not `test.yml`).
+- **Next:** Day 7: README and Release v1.0.
